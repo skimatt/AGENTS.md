@@ -1,65 +1,106 @@
-# AI Agent Project Context Template
+# AGENTS.md — AI Coding Agent Project Context Template
 
-Template ini adalah struktur dokumentasi untuk membantu AI Agent memahami konteks project dari awal sampai akhir secara rapi, terarah, dan bertahap.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/skimatt/AGENTS.md/pulls)
+[![Works With](https://img.shields.io/badge/Works%20With-Cursor%20%7C%20Claude%20Code%20%7C%20Copilot%20%7C%20Antigravity-purple.svg)](#quick-start)
 
-Tujuan utama repo ini bukan untuk membuat aplikasi langsung secara otomatis, tetapi untuk menjadi **pondasi konteks** agar AI Agent bekerja sesuai instruksi, tidak ngawur, dan tidak membuat fitur di luar perintah.
+A modular, production-ready **`AGENTS.md` + `.docs/`** scaffold that gives AI coding agents clear project context so they build **step-by-step**, respect business rules, and stop hallucinating unrequested features.
 
-## Struktur Utama
+> **Dokumentasi adalah konteks. Instruksi user adalah perintah eksekusi.**  
+> *Documentation is context. User instructions are execution commands.*
+
+---
+
+## Why Use This Template?
+
+When working with AI coding agents (Cursor, Claude Code, GitHub Copilot, Codex, Antigravity, Windsurf), dumping a huge prompt often causes the agent to over-engineer, break conventions, or generate an entire unreviewed app in one shot.
+
+This template solves that by separating **project context** (`.docs/`) from **agent behavior rules** (`AGENTS.md`):
+
+- **Zero scope creep** — Agents read context first and only implement what you explicitly ask.
+- **Consistent architecture** — Enforces your database schema, RBAC roles, validation rules, and folder structure.
+- **Incremental progress tracking** — Uses `.docs/11-progress.md` so every new session resumes cleanly.
+- **Stack presets included** — Ready-to-use `AGENTS.md` presets for Next.js/TypeScript, Laravel/PHP, and Python/FastAPI.
+
+---
+
+## Repository Structure
 
 ```txt
-project/
-├── AGENTS.md
-└── .docs/
-    ├── 01-prd.md
-    ├── 02-business-rules.md
-    ├── 03-roles.md
-    ├── 04-sidebar-roles.md
-    ├── 05-database.md
-    ├── 06-api.md
-    ├── 07-ui.md
-    ├── 08-validation.md
-    ├── 09-security.md
-    ├── 10-structure.md
-    └── 11-progress.md
+AGENTS.md/
+├── README.md
+├── Templates.md                       # Detailed Indonesian guide for every doc file
+├── LICENSE                            # MIT License
+├── starter/                           # Copy-paste this folder into your project!
+│   ├── AGENTS.md
+│   └── .docs/
+│       ├── 01-prd.md
+│       ├── 02-business-rules.md
+│       ├── 03-roles.md
+│       ├── 04-sidebar-roles.md
+│       ├── 05-database.md
+│       ├── 06-api.md
+│       ├── 07-ui.md
+│       ├── 08-validation.md
+│       ├── 09-security.md
+│       ├── 10-structure.md
+│       └── 11-progress.md
+└── presets/                           # Stack-specific AGENTS.md presets
+    ├── nextjs-typescript.AGENTS.md
+    ├── laravel-php.AGENTS.md
+    └── python-fastapi.AGENTS.md
 ```
 
-## Konsep Kerja
+---
 
-`AGENTS.md` berfungsi sebagai gerbang utama untuk AI Agent. File ini mengarahkan AI agar membaca dokumen di folder `.docs/` sebagai konteks project.
+## Quick Start
 
-Folder `.docs/` berisi panduan project seperti tujuan aplikasi, aturan bisnis, role, sidebar, database, API, UI, validasi, keamanan, struktur kode, dan progress pengerjaan.
+### 1. Copy the starter kit into your project
 
-AI Agent tidak boleh langsung membuat full app setelah membaca dokumentasi. AI hanya boleh bekerja secara bertahap sesuai perintah user.
+```bash
+# Clone this repository
+git clone https://github.com/skimatt/AGENTS.md.git /tmp/agents-template
 
-## Cocok Digunakan Untuk
+# Copy AGENTS.md and .docs/ into your project root
+cp -r /tmp/agents-template/starter/. /path/to/your-project/
+```
 
-- Project SaaS
-- Dashboard multi-role
-- Aplikasi admin panel
-- Project Laravel, Next.js, React, Express, atau stack web lainnya
-- Project yang ingin dikerjakan bersama AI Agent secara bertahap
+*(On Windows PowerShell)*:
+```powershell
+git clone https://github.com/skimatt/AGENTS.md.git $env:TEMP\agents-template
+Copy-Item -Recurse -Force "$env:TEMP\agents-template\starter\*" "C:\path\to\your-project\"
+```
 
-## Tujuan Template
+### 2. (Optional) Swap in a stack preset
 
-- Membuat AI memahami konteks project dengan jelas
-- Mengurangi halusinasi dan fitur yang tidak diminta
-- Menjaga struktur project tetap rapi
-- Membantu kerja bertahap dari planning sampai implementasi
-- Menjadi dokumentasi awal untuk project berikutnya
+| Stack | Preset File |
+| :--- | :--- |
+| **Next.js / TypeScript** | [`presets/nextjs-typescript.AGENTS.md`](presets/nextjs-typescript.AGENTS.md) |
+| **Laravel / PHP** | [`presets/laravel-php.AGENTS.md`](presets/laravel-php.AGENTS.md) |
+| **Python / FastAPI** | [`presets/python-fastapi.AGENTS.md`](presets/python-fastapi.AGENTS.md) |
 
-## Cara Pakai
+### 3. Fill `.docs/` and work incrementally
 
-1. Salin struktur ini ke project baru.
-2. Isi setiap file di folder `.docs/` sesuai kebutuhan project.
-3. Pastikan `AGENTS.md` berisi aturan bahwa AI hanya boleh bekerja sesuai instruksi user.
-4. Kerjakan project secara bertahap: setup, auth, role, database, UI, API, testing, lalu deployment.
+1. Fill in `.docs/01-prd.md` through `.docs/10-structure.md` for your project.
+2. Give your AI agent small, focused tasks (e.g., *"Implement authentication based on `.docs/03-roles.md` and `.docs/09-security.md`"*).
+3. Have the agent update `.docs/11-progress.md` after every completed milestone.
 
-## Prinsip Utama
+---
 
-> Dokumentasi adalah konteks.  
-> Instruksi user adalah perintah eksekusi.  
-> AI Agent harus memahami dulu, lalu bekerja bertahap.
+## Core Workflow
 
-## Lisensi
+```txt
+Read context (.docs/) → Understand rules → Wait for user task → Implement small slice → Update 11-progress.md
+```
 
-Gunakan, ubah, dan kembangkan template ini sesuai kebutuhan project kamu.
+For a complete explanation of each `.docs/` file in Bahasa Indonesia, see [`Templates.md`](Templates.md).
+
+---
+
+## Contributing
+
+Contributions are welcome! Feel free to open a Pull Request to add new stack presets (Go, Flutter, Rust, Vue, Django, etc.) or improve the starter templates.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
